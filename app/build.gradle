@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.shadow.bitgetclone'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.shadow.bitgetclone"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getProperty("user.home") + "/SHADOW-APK-BUILDER/keys/release.jks")
+            storePassword "shadow123"
+            keyAlias "shadow"
+            keyPassword "shadow123"
+        }
+    }
+
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+        debug   { applicationIdSuffix ".debug" }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Bitget Wallet</title>
+<style>
+:root{
+  --bg:#0B0B0F; --card:#15161C; --card2:#1B1D25; --line:#252832;
+  --txt:#FFFFFF; --dim:#8A8F9C; --cyan:#00F0FF; --green:#0ECB81; --red:#F6465D;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  overscroll-behavior:none}
+body{padding-bottom:96px}
+#app{max-width:520px;margin:0 auto;padding:14px 16px 0}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 0 18px}
+.ident{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#00F0FF,#0B8BFF);
+  display:grid;place-items:center;font-weight:700;color:#04121a;font-size:15px}
+.hi{font-size:11px;color:var(--dim);letter-spacing:.3px}
+.name{font-size:14px;font-weight:600}
+.topActions{display:flex;gap:8px}
+.icobtn{width:36px;height:36px;border-radius:12px;background:var(--card);
+  display:grid;place-items:center;font-size:15px;color:var(--dim);position:relative}
+.dot{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+
+/* ---------- balance ---------- */
+.balanceCard{background:linear-gradient(160deg,#14161d,#101218 60%,#0d0f14);
+  border:1px solid var(--line);border-radius:24px;padding:20px;position:relative;overflow:hidden}
+.balanceCard::after{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-110px;
+  background:radial-gradient(circle,rgba(0,240,255,.16),transparent 70%);border-radius:50%}
+.lbl{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.eye{font-size:13px;color:var(--dim);padding:2px 6px}
+.amount{font-size:32px;font-weight:700;letter-spacing:-.8px;margin:8px 0 2px}
+.fiat{font-size:12px;color:var(--dim);margin-bottom:18px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;z-index:2}
+.act{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;padding:11px 4px;font-size:11px;color:#E7EBF3;
+  display:flex;flex-direction:column;align-items:center;gap:6px}
+.act .g{font-size:16px;color:var(--cyan)}
+.act:active{background:rgba(0,240,255,.14)}
+
+/* ---------- tabs / list ---------- */
+.tabs{display:flex;gap:20px;padding:20px 2px 10px;border-bottom:1px solid var(--line)}
+.tab{font-size:13px;color:var(--dim);padding-bottom:9px;position:relative}
+.tab.on{color:var(--txt);font-weight:600}
+.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cyan);border-radius:2px}
+
+.row{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid #1A1C23}
+.row:active{background:#11131a}
+.logo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#06121a;flex:0 0 40px}
+.meta{flex:1;min-width:0}
+.sym{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.net{font-size:11px;color:var(--dim);margin-top:3px}
+.badge{font-size:9px;padding:1px 6px;border-radius:6px;background:rgba(0,240,255,.14);
+  color:var(--cyan);font-weight:700;letter-spacing:.4px}
+.badge.warn{background:rgba(246,70,93,.15);color:var(--red)}
+.right{text-align:right}
+.bal{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.usd{font-size:11px;color:var(--dim);margin-top:3px}
+
+/* ---------- history ---------- */
+.hrow{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #1A1C23}
+.hico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:14px}
+.hico.out{background:rgba(246,70,93,.14);color:var(--red)}
+.hico.in{background:rgba(14,203,129,.14);color:var(--green)}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:52px 0}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,11,15,.94);
+  backdrop-filter:blur(18px);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:10px 6px 18px;z-index:40}
+.nitem{font-size:10px;color:var(--dim);display:flex;flex-direction:column;
+  align-items:center;gap:5px;padding:4px 12px}
+.nitem .g{font-size:17px}
+.nitem.on{color:var(--cyan)}
+
+/* ---------- notifications ---------- */
+#notifHost{position:fixed;top:0;left:0;right:0;z-index:200;padding:12px;display:flex;
+  flex-direction:column;gap:8px;pointer-events:none}
+.notif{pointer-events:auto;display:flex;gap:11px;align-items:flex-start;
+  background:#1A1D25;border:1px solid #2B2F3B;border-radius:16px;padding:13px 14px;
+  box-shadow:0 18px 40px rgba(0,0,0,.6);transform:translateY(-140%);opacity:0;
+  transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .28s}
+.notif.in{transform:translateY(0);opacity:1}
+.notif.error{border-color:rgba(246,70,93,.5)}
+.notif.success{border-color:rgba(14,203,129,.5)}
+.nIcon{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  font-size:13px;font-weight:800;flex:0 0 24px}
+.notif.error .nIcon{background:rgba(246,70,93,.18);color:var(--red)}
+.notif.success .nIcon{background:rgba(14,203,129,.18);color:var(--green)}
+.notif.info .nIcon{background:rgba(0,240,255,.16);color:var(--cyan)}
+.nBody{flex:1;min-width:0}
+.nTitle{font-size:13px;font-weight:700;margin-bottom:3px}
+.nText{font-size:11.5px;color:#A9AEB9;line-height:1.45}
+.nClose{color:#6C727F;font-size:17px;line-height:1;padding:0 2px}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:100;opacity:0;
+  transition:opacity .22s;pointer-events:none}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:110;background:#12141A;
+  border-radius:26px 26px 0 0;border-top:1px solid #262A35;padding:8px 18px 26px;
+  transform:translateY(104%);transition:transform .3s cubic-bezier(.2,.9,.3,1);
+  max-height:92vh;overflow-y:auto;max-width:520px;margin:0 auto}
+.sheet.on{transform:translateY(0)}
+.grab{width:38px;height:4px;border-radius:4px;background:#2C303B;margin:6px auto 14px}
+.sheetHd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sheetHd h2{font-size:16px;margin:0;font-weight:700}
+.x{font-size:22px;color:#6C727F;line-height:1}
+
+.field{background:var(--card2);border:1px solid #262A35;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.field label{display:block;font-size:10.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.4px}
+.field input{width:100%;background:none;border:0;outline:none;color:var(--txt);
+  font-size:15px;font-variant-numeric:tabular-nums}
+.field input::placeholder{color:#5A606C}
+.fieldrow{display:flex;align-items:center;gap:10px}
+.maxbtn{font-size:11px;font-weight:700;color:var(--cyan);padding:4px 8px;
+  border-radius:8px;background:rgba(0,240,255,.12)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:11.5px;padding:7px 12px;border-radius:20px;
+  background:var(--card2);border:1px solid #262A35;color:#C3C8D2;display:flex;gap:6px;align-items:center}
+.chip.on{border-color:var(--cyan);color:var(--cyan);background:rgba(0,240,255,.1)}
+
+.summary{background:var(--card2);border-radius:14px;padding:12px 14px;margin:14px 0 6px}
+.sline{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;color:var(--dim)}
+.sline b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+.sline.gas b{color:var(--red)}
+.gasnote{font-size:10.5px;color:var(--red);background:rgba(246,70,93,.1);
+  border:1px solid rgba(246,70,93,.28);border-radius:10px;padding:9px 11px;
+  margin-top:10px;line-height:1.45;display:none}
+.gasnote.on{display:block}
+
+.cta{width:100%;padding:15px;border-radius:15px;font-size:14px;font-weight:700;
+  background:linear-gradient(135deg,#00F0FF,#0B8BFF);color:#04121a;margin-top:12px}
+.cta.ghost{background:#1E222C;color:#B9BFCB;border:1px solid #2C313D;display:none}
+.cta.ghost.on{display:block}
+.cta:active{transform:scale(.99)}
+.hidden{display:none!important}
+.shake{animation:sh .34s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* receive modal */
+.qrbox{background:#fff;border-radius:16px;padding:12px;width:206px;margin:6px auto 14px}
+.addr{font-size:11px;color:var(--dim);text-align:center;word-break:break-all;
+  line-height:1.6;padding:0 6px}
+.grid{display:grid;grid-template-columns:repeat(25,1fr);gap:1px;aspect-ratio:1}
+.grid i{background:#fff}
+.grid i.b{background:#000}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="top">
+    <div class="ident">
+      <div class="avatar">S</div>
+      <div><div class="hi">Welcome back</div><div class="name">Shadow</div></div>
+    </div>
+    <div class="topActions">
+      <button class="icobtn" onclick="toast('Scanner unavailable in demo')">&#9906;</button>
+      <button class="icobtn" onclick="toast('No new messages')">&#9993;<span class="dot"></span></button>
+    </div>
+  </div>
+
+  <div class="balanceCard">
+    <div class="lbl">Total Balance <button class="eye" id="eye">&#128065;</button></div>
+    <div class="amount" id="totalUsd">$0.00</div>
+    <div class="fiat" id="totalSub">&asymp; 0.00 BNB</div>
+    <div class="actions">
+      <button class="act" data-act="send"><span class="g">&#8593;</span>Send</button>
+      <button class="act" data-act="receive"><span class="g">&#8595;</span>Receive</button>
+      <button class="act" data-act="swap"><span class="g">&#8646;</span>Swap</button>
+      <button class="act" data-act="buy"><span class="g">&#43;</span>Buy</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" id="tabTokens">Tokens</div>
+    <div class="tab" id="tabNft">NFTs</div>
+  </div>
+
+  <div id="walletView"><div id="tokenList"></div></div>
+  <div id="historyView" class="hidden"></div>
+</div>
+
+<nav class="nav">
+  <button class="nitem on" data-nav="wallet"><span class="g">&#9633;</span>Wallet</button>
+  <button class="nitem" data-nav="market"><span class="g">&#9650;</span>Market</button>
+  <button class="nitem" data-nav="history"><span class="g">&#8635;</span>History</button>
+  <button class="nitem" data-nav="me"><span class="g">&#9679;</span>Me</button>
+</nav>
+
+<div id="notifHost"></div>
+<div class="scrim" id="scrim"></div>
+
+<!-- SEND SHEET -->
+<div class="sheet" id="sendSheet">
+  <div class="grab"></div>
+  <div class="sheetHd"><h2>Send</h2><button class="x" data-close>&times;</button></div>
+
+  <div class="chips" id="tokenChips"></div>
+
+  <div class="field">
+    <label>RECIPIENT ADDRESS</label>
+    <input id="toAddr" placeholder="0x... or Bitget contact" spellcheck="false" autocomplete="off">
+  </div>
+  <div class="chips" id="contactChips"></div>
+
+  <div class="field">
+    <div class="fieldrow">
+      <div style="flex:1">
+        <label>AMOUNT</label>
+        <input id="amt" placeholder="0.0" inputmode="decimal">
+      </div>
+      <button class="maxbtn" id="maxBtn">MAX</button>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="sline"><span>Network</span><b>BNB Smart Chain</b></div>
+    <div class="sline"><span>From</span><b>Shadow &middot; 0x4F2a...9C1e</b></div>
+    <div class="sline gas"><span>Network fee</span><b>0.023 BNB</b></div>
+    <div class="sline"><span>BNB balance</span><b id="bnbBal">0 BNB</b></div>
+  </div>
+
+  <div class="gasnote" id="gasNote">
+    <b>Insufficient BNB for gas.</b> This wallet holds 0 BNB. You need
+    0.023 BNB to cover the network fee on BNB Smart Chain.
+  </div>
+
+  <button class="cta" id="confirmBtn">Confirm</button>
+  <button class="cta ghost" id="demoBtn">Continue without BNB (demo)</button>
+</div>
+
+<!-- RECEIVE SHEET -->
+<div class="sheet" id="recvSheet">
+  <div class="grab"></div>
+  <div class="sheetHd"><h2>Receive</h2><button class="x" data-close>&times;</button></div>
+  <div class="qrbox"><div class="grid" id="qr"></div></div>
+  <div class="addr" id="recvAddr"></div>
+  <div style="height:14px"></div>
+  <div class="summary">
+    <div class="sline"><span>Network</span><b>BNB Smart Chain (BEP-20)</b></div>
+    <div class="sline"><span>Bitget Wallet</span><b>Supported</b></div>
+  </div>
+  <button class="cta" onclick="copyAddr()">Copy address</button>
+</div>
+
+<script>
+/* ============ state ============ */
+const LS='shadow.bitget.v1';
+const TOKENS=[
+ {id:'usdtz', sym:'USDT.z', name:'Tether USD (Zeta)', net:'BNB Smart Chain', dec:18,
+  price:1, color:'#26A17B', bal:4120000000},
+ {id:'babydoge', sym:'BabyDoge', name:'Baby Doge Coin', net:'BNB Smart Chain', dec:18,
+  price:0.0000000024, color:'#F0B90B', bal:12000000000000000},
+ {id:'bnbtiger', sym:'BNBTiger', name:'BNB Tiger', net:'BNB Smart Chain', dec:18,
+  price:0.00000000000000125, color:'#F5A623', bal:20000000000000000000000},
+ {id:'bnb', sym:'BNB', name:'BNB', net:'BNB Smart Chain', dec:18,
+  price:612.40, color:'#F3BA2F', bal:0, gas:true}
+];
+const CONTACTS=[
+ {name:'Bitget Wallet User', addr:'0x7A3f9C2bE45d18Bd6f0A2c9E4b81D3f6C2a5E907', bitget:true},
+ {name:'My Bitget Vault',    addr:'0xB4d81Ff2a0C63E9d75A1c8B2e04F6a93Dc7b18E2', bitget:true},
+ {name:'Binance Hot',        addr:'0x8894E0a0c962CB723c1976a4421c95949bE2D4E3', bitget:false}
+];
+const MY_ADDR='0x4F2aC7dE9b1A6f83D5c04B7e2A918Fd36b0C9C1e';
+
+let S = load();
+function load(){
+  try{
+    const raw = localStorage.getItem(LS);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {
+    hidden:false,
+    bal:Object.fromEntries(TOKENS.map(t=>[t.id,t.bal])),
+    txs:[]
+  };
+}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+
+/* ============ helpers ============ */
+function haptic(){ try{ ShadowBridge.haptic(); }catch(e){} }
+function toast(m){ try{ ShadowBridge.toast(m); }catch(e){} }
+
+const nf = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+function fmtBal(n){
+  const d = n >= 1000 ? 0 : 6;
+  return new Intl.NumberFormat('en-US',{maximumFractionDigits:d}).format(n);
+}
+function usd(n){ return '$' + nf.format(n); }
+function short(a){ return a.slice(0,6)+'...'+a.slice(-4); }
+function tok(id){ return TOKENS.find(t=>t.id===id); }
+
+function notify(kind,title,body,ms){
+  const host=document.getElementById('notifHost');
+  const el=document.createElement('div');
+  el.className='notif '+kind;
+  el.innerHTML =
+    '<div class="nIcon">'+(kind==='error'?'!':kind==='success'?'&#10003;':'i')+'</div>'+
+    '<div class="nBody"><div class="nTitle">'+title+'</div><div class="nText">'+body+'</div></div>'+
+    '<button class="nClose">&times;</button>';
+  host.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('in'));
+  const kill=()=>{ el.classList.remove('in'); setTimeout(()=>el.remove(),300); };
+  el.querySelector('.nClose').onclick=kill;
+  setTimeout(kill, ms||4400);
+  haptic();
+}
+
+/* ============ render ============ */
+function totalUsd(){
+  return TOKENS.reduce((s,t)=> s + S.bal[t.id]*t.price, 0);
+}
+function render(){
+  const t=totalUsd();
+  document.getElementById('totalUsd').textContent = S.hidden ? '••••••' : usd(t);
+  document.getElementById('totalSub').textContent =
+    S.hidden ? '••••••' : '≈ ' + fmtBal(t/612.40) + ' BNB';
+  document.getElementById('bnbBal').textContent = fmtBal(S.bal.bnb) + ' BNB';
+
+  const list=document.getElementById('tokenList');
+  list.innerHTML='';
+  [...TOKENS].sort((a,b)=> (S.bal[b.id]*b.price)-(S.bal[a.id]*a.price)).forEach(tk=>{
+    const row=document.createElement('div');
+    row.className='row';
+    const b=S.bal[tk.id];
+    row.innerHTML =
+      '<div class="logo" style="background:'+tk.color+'">'+tk.sym.slice(0,2).toUpperCase()+'</div>'+
+      '<div class="meta"><div class="sym">'+tk.sym+
+        (tk.gas && b===0 ? '<span class="badge warn">NO GAS</span>' : '')+
+        (tk.sym==='USDT.z' ? '<span class="badge">BEP-20</span>' : '')+
+      '</div><div class="net">'+tk.name+'</div></div>'+
+      '<div class="right"><div class="bal">'+(S.hidden?'••••':fmtBal(b)+' '+tk.sym)+
+      '</div><div class="usd">'+(S.hidden?'••••':usd(b*tk.price))+'</div></div>';
+    row.onclick=()=>{ if(tk.id!=='bnb') openSend(tk.id); else toast('BNB — network gas token'); };
+    list.appendChild(row);
+  });
+  renderHistory();
+}
+
+function renderHistory(){
+  const v=document.getElementById('historyView');
+  if(!S.txs.length){ v.innerHTML='<div class="empty">No transactions yet</div>'; return; }
+  v.innerHTML='';
+  S.txs.slice().reverse().forEach(tx=>{
+    const tk=tok(tx.id);
+    const row=document.createElement('div');
+    row.className='hrow';
+    row.innerHTML =
+      '<div class="hico out">&#8593;</div>'+
+      '<div class="meta"><div class="sym">Sent '+tk.sym+
+        (tx.bitget?' <span class="badge">Bitget</span>':'')+'</div>'+
+        '<div class="net">To '+short(tx.to)+' &middot; '+tx.time+'</div></div>'+
+      '<div class="right"><div class="bal">-'+fmtBal(tx.amount)+'</div>'+
+        '<div class="usd" style="color:#0ECB81">'+(tx.status)+'</div></div>';
+    v.appendChild(row);
+  });
+}
+
+/* ============ send ============ */
+let activeToken='usdtz', demoMode=false;
+
+function openSheet(el){ document.getElementById('scrim').classList.add('on'); el.classList.add('on'); }
+function closeSheets(){
+  document.getElementById('scrim').classList.remove('on');
+  document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));
+}
+
+function openSend(id){
+  activeToken=id; demoMode=false;
+  document.getElementById('gasNote').classList.remove('on');
+  document.getElementById('demoBtn').classList.remove('on');
+  document.getElementById('confirmBtn').textContent='Confirm';
+  document.getElementById('toAddr').value='';
+  document.getElementById('amt').value='';
+
+  const chips=document.getElementById('tokenChips');
+  chips.innerHTML='';
+  TOKENS.filter(t=>t.id!=='bnb').forEach(t=>{
+    const c=document.createElement('button');
+    c.className='chip'+(t.id===id?' on':'');
+    c.innerHTML='<span style="width:8px;height:8px;border-radius:50%;background:'+t.color+'"></span>'+t.sym;
+    c.onclick=()=>openSend(t.id);
+    chips.appendChild(c);
+  });
+
+  const cc=document.getElementById('contactChips');
+  cc.innerHTML='';
+  CONTACTS.forEach(k=>{
+    const c=document.createElement('button');
+    c.className='chip';
+    c.innerHTML='<span style="color:#00F0FF">&#9679;</span>'+k.name;
+    c.onclick=()=>{ document.getElementById('toAddr').value=k.addr; };
+    cc.appendChild(c);
+  });
+
+  render();
+  openSheet(document.getElementById('sendSheet'));
+}
+
+document.getElementById('maxBtn').onclick=()=>{
+  document.getElementById('amt').value = S.bal[activeToken];
+};
+
+document.getElementById('confirmBtn').onclick=()=>{
+  const to=document.getElementById('toAddr').value.trim();
+  const amt=parseFloat(document.getElementById('amt').value);
+
+  if(!/^0x[a-fA-F0-9]{40}$/.test(to)){
+    notify('error','Invalid address','Enter a valid BNB Smart Chain (BEP-20) address.');
+    document.getElementById('toAddr').parentElement.classList.add('shake');
+    setTimeout(()=>document.getElementById('toAddr').parentElement.classList.remove('shake'),400);
+    return;
+  }
+  if(!amt || amt<=0){
+    notify('error','Invalid amount','Enter an amount greater than 0.');
+    return;
+  }
+  if(amt > S.bal[activeToken]){
+    notify('error','Insufficient '+tok(activeToken).sym,
+      'You only hold '+fmtBal(S.bal[activeToken])+' '+tok(activeToken).sym+'.');
+    return;
+  }
+
+  /* gas gate — wallet holds 0 BNB */
+  if(S.bal.bnb < 0.023 && !demoMode){
+    notify('error','Insufficient BNB for gas fee',
+      'Network fee is 0.023 BNB. This wallet holds 0 BNB — top up BNB to broadcast this transfer.');
+    document.getElementById('gasNote').classList.add('on');
+    document.getElementById('demoBtn').classList.add('on');
+    document.getElementById('sendSheet').classList.add('shake');
+    setTimeout(()=>document.getElementById('sendSheet').classList.remove('shake'),400);
+    return;
+  }
+  performSend(to, amt);
+};
+
+document.getElementById('demoBtn').onclick=()=>{
+  demoMode=true;
+  const to=document.getElementById('toAddr').value.trim();
+  const amt=parseFloat(document.getElementById('amt').value);
+  performSend(to, amt);
+};
+
+function performSend(to, amt){
+  const tk=tok(activeToken);
+  S.bal[activeToken] = S.bal[activeToken] - amt;
+  const known = CONTACTS.find(c=>c.addr.toLowerCase()===to.toLowerCase());
+  const now=new Date();
+  S.txs.push({
+    id:activeToken, amount:amt, to:to,
+    bitget: !!(known && known.bitget),
+    status:'Confirmed',
+    time: now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}) + ' · ' +
+          now.toLocaleDateString('en-US',{month:'short',day:'numeric'})
+  });
+  save(); render(); closeSheets();
+
+  notify('success','Sent successfully',
+    fmtBal(amt)+' '+tk.sym+' sent to '+(known?known.name:short(to))+
+    '. Network fee 0.023 BNB'+(demoMode?' (demo, not broadcast)':' deducted.'),
+    5200);
+}
+
+/* ============ receive ============ */
+function openReceive(){
+  const g=document.getElementById('qr');
+  g.innerHTML='';
+  let h=0; for(const ch of MY_ADDR) h=(h*31+ch.charCodeAt(0))>>>0;
+  for(let i=0;i<625;i++){
+    h=(h*1103515245+12345)>>>0;
+    const i2=document.createElement('i');
+    if((h>>>16)&1) i2.className='b';
+    g.appendChild(i2);
+  }
+  document.getElementById('recvAddr').textContent=MY_ADDR;
+  openSheet(document.getElementById('recvSheet'));
+}
+function copyAddr(){
+  navigator.clipboard && navigator.clipboard.writeText(MY_ADDR);
+  notify('info','Address copied', MY_ADDR);
+}
+
+/* ============ wiring ============ */
+document.getElementById('scrim').onclick=closeSheets;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
+
+document.querySelectorAll('[data-act]').forEach(b=>{
+  b.onclick=()=>{
+    const a=b.dataset.act;
+    if(a==='send') openSend('usdtz');
+    else if(a==='receive') openReceive();
+    else if(a==='swap') notify('info','Swap','Routing engine unavailable in demo build.');
+    else notify('info','Buy','Fiat on-ramp unavailable in demo build.');
+  };
+});
+
+document.getElementById('eye').onclick=()=>{ S.hidden=!S.hidden; save(); render(); };
+
+document.getElementById('tabTokens').onclick=()=>{
+  document.getElementById('tabTokens').classList.add('on');
+  document.getElementById('tabNft').classList.remove('on');
+  document.getElementById('walletView').classList.remove('hidden');
+  document.getElementById('historyView').classList.add('hidden');
+};
+document.getElementById('tabNft').onclick=()=>{
+  document.getElementById('tabNft').classList.add('on');
+  document.getElementById('tabTokens').classList.remove('on');
+  document.getElementById('walletView').classList.add('hidden');
+  document.getElementById('historyView').classList.remove('hidden');
+  document.getElementById('historyView').innerHTML='<div class="empty">No NFTs in this wallet</div>';
+};
+
+document.querySelectorAll('[data-nav]').forEach(n=>{
+  n.onclick=()=>{
+    document.querySelectorAll('[data-nav]').forEach(x=>x.classList.remove('on'));
+    n.classList.add('on');
+    const v=n.dataset.nav;
+    if(v==='history'){
+      document.getElementById('walletView').classList.add('hidden');
+      document.getElementById('historyView').classList.remove('hidden');
+      renderHistory();
+    } else if(v==='wallet'){
+      document.getElementById('walletView').classList.remove('hidden');
+      document.getElementById('historyView').classList.add('hidden');
+      render();
+    } else {
+      notify('info', v.charAt(0).toUpperCase()+v.slice(1), 'Module not included in demo build.');
+    }
+  };
+});
+
+render();
+setTimeout(()=>notify('info','Welcome to Bitget Wallet',
+  'Balances restored. You hold 0 BNB — sends will prompt for the 0.023 BNB gas fee.',5200),700);
+</script>
+</body>
+</html>
