@@ -1,19 +1,14 @@
-# Bitget Wallet Clone (Ubuntu APK pipeline)
+# Bitget Wallet clone
 
-Native Android shell + pixel-styled WebView wallet UI.
+Native Android WebView shell + BEP-20 wallet on BNB Smart Chain.
 
-## Features
-- Token dashboard: USDT.z, BabyDoge, BNBTiger, BNB (0 balance / gas gate)
-- Send flow with address validation, contacts, MAX
-- Bitget-style slide-in notifications (error / success / info)
-- 0.023 BNB gas-fee error when BNB balance is 0
-- Sends reflect instantly on the dashboard and in History
-- State persisted in localStorage
+## v1.1.0
+- Live prices: DexScreener + Binance, 20s refresh
+- On-chain balances via BSC RPC once a key is imported
+- BIP-39 create, private key import/export
+- Signed BEP-20 transfers with tx hash, BscScan link, receipt polling
+- Live gas estimate with 0.023 BNB floor gate
+- Inline SVG token marks, market tab, token detail, swap quote, settings
 
 ## Build
-```
 ./gradlew assembleRelease
-```
-Signed with `~/SHADOW-APK-BUILDER/keys/release.jks`.
-
-Demo build — balances are local, nothing is broadcast.
