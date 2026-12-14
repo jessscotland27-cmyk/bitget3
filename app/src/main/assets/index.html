@@ -242,6 +242,10 @@ border-right:4.4px solid transparent;border-bottom:7.4px solid #fff}
 margin:22px 18px 10px;width:calc(100% - 36px)}
 .cryptoHd h3{font-size:25px}
 /* SCALE-TUNE */
+.lbl2{font-size:11.5px;color:#6B7480;letter-spacing:.2px}
+.lbl2 + .tot{margin-top:3px}
+.pxRow{white-space:nowrap}
+
 body{padding-top:30px;padding-bottom:114px}
 .hd{padding:8px 14px 4px;gap:8px}
 .av{width:34px;height:34px;flex:0 0 34px;font-size:14px}
@@ -314,6 +318,7 @@ body{padding-top:30px;padding-bottom:114px}
   </div>
 
   <div class="pf">
+    <div class="lbl2">Total balance</div>
     <div class="tot num" id="tot"><i>$</i>0<em>.00</em></div>
     <div class="chgRow" id="chgRow"><span class="abs" id="abs">+$0.00</span><span class="pct" id="pct">(0.00%)</span></div>
   </div>
@@ -758,7 +763,9 @@ function render(){
 
   var l = $('list');
   l.innerHTML = '';
-  var arr = TOKENS.filter(function(t){ return !S.small || bal(t.id) * price(t.id) >= 1; });
+  var arr = TOKENS.filter(function(t){
+    return !S.small || bal(t.id) === 0 || bal(t.id) * price(t.id) >= 1;
+  });
   if (S.sort === 'name') arr.sort(function(a,b){ return a.sym.localeCompare(b.sym); });
   else arr.sort(function(a,b){ return bal(b.id) * price(b.id) - bal(a.id) * price(a.id); });
   arr.forEach(function(t){
@@ -772,8 +779,8 @@ function render(){
       '<div class="mid"><div class="sym">' + t.sym +
         (t.gas && b < gasNeed(t.id) ? '<span class="tag gas">LOW GAS</span>' : '') +
       '</div><div class="pxRow"><span class="px num">$' + px(price(t.id)) + '</span>' +
-        '<span class="chg num' + (c !== undefined && c < 0 ? ' dn' : '') + '">' +
-        (c === undefined ? '0.00%' : (c >= 0 ? '+' : '') + nf(c) + '%') + '</span></div></div>' +
+        '<span class="chg num' + ((c || 0) < 0 ? ' dn' : '') + '">' +
+        ((c || 0) >= 0 ? '+' : '') + nf(c || 0) + '%</span></div></div>' +
       '<div class="rt"><div class="val num">' + (S.hidden ? '......' : usd(v)) + '</div>' +
         '<div class="amt num">' + (S.hidden ? '......' : amtFmt(b)) + '</div></div>';
     el.onclick = function(){ openTok(t.id); };
@@ -1253,6 +1260,7 @@ try {
   $('list').innerHTML = '<div class="empty">Render failed: ' + String(e && e.message || e) + '</div>';
 }
 pullPrices();
+setTimeout(pullPrices, 1200);
 </script>
 </body>
 </html>
