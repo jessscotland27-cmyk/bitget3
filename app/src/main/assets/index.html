@@ -242,35 +242,48 @@ border-right:4.4px solid transparent;border-bottom:7.4px solid #fff}
 margin:22px 18px 10px;width:calc(100% - 36px)}
 .cryptoHd h3{font-size:25px}
 /* SCALE-TUNE */
-body{padding-top:34px}
-.tot{font-size:clamp(29px,8.6vw,39px);font-weight:750;letter-spacing:-2.4px}
-.chgRow{font-size:14px;margin-top:7px;gap:7px}
-.acts{margin:24px 6px 0;gap:8px}
-.a{font-size:12.5px;gap:9px}
-.ac{width:60px;height:60px;font-size:23px}
-.cryptoHd{padding:28px 18px 8px}
-.cryptoHd h3{font-size:24px;letter-spacing:-.9px;gap:5px}
-.cryptoHd h3 svg{width:14px;height:14px}
-.cryptoHd div{font-size:12px;margin-top:3px}
-.row{padding:14px 18px}
-.lgwrap{flex:0 0 44px;width:44px;height:44px}
-.lgwrap .lg{width:44px;height:44px;flex:0 0 44px}
-.lgwrap .lg img,.lgwrap .lg svg{width:44px;height:44px}
-.badge{width:18px;height:18px;right:-3px;bottom:-3px;border-width:2.5px;font-size:10px}
-.sym{font-size:16.5px;letter-spacing:-.5px}
-.pxRow{font-size:12.5px;margin-top:4px}
-.val{font-size:16.5px;letter-spacing:-.5px}
-.amt{font-size:12.5px;margin-top:4px}
-.rt{max-width:54%}
-.viewMore{font-size:15px;height:54px;margin:16px 18px 8px}
-.ni{font-size:10px}
-.ni svg{width:20px;height:20px}
-.ni.on svg{width:17px;height:17px}
+body{padding-top:44px;padding-bottom:118px}
+.hd#hdr{display:none}
+.pf{padding:6px 18px 0}
+.lbl{font-size:11.5px}
+.tot{font-size:clamp(26px,7.8vw,35px);font-weight:750;letter-spacing:-2.1px}
+.chgRow{font-size:12.5px;margin-top:6px;gap:6px}
+.acts{margin:22px 4px 0;gap:8px}
+.a{font-size:11.5px;gap:8px;color:#DDE4EB}
+.ac{width:56px;height:56px;font-size:21px}
+.cryptoHd{padding:26px 18px 8px}
+.cryptoHd h3{font-size:21px;letter-spacing:-.7px;gap:4px}
+.cryptoHd h3 svg{width:13px;height:13px}
+.cryptoHd div{font-size:11.5px;margin-top:2px;color:#6B7480}
+.cryptoHd b{color:#9AA3AF;font-weight:500}
+.row{padding:12px 18px;gap:12px}
+.lgwrap{flex:0 0 40px;width:40px;height:40px}
+.lgwrap .lg{width:40px;height:40px;flex:0 0 40px;border:1px solid rgba(255,255,255,.12);
+box-sizing:border-box}
+.lgwrap .lg img,.lgwrap .lg svg{width:38px;height:38px;object-fit:cover;border-radius:50%}
+.badge{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;
+border:2px solid #070B0F;display:grid;place-items:center;overflow:hidden;font-size:0}
+.badge.bsc{background:#F0B90B}
+.badge.tron{background:#FF060A}
+.badge.bsc::after{content:"";width:6px;height:6px;background:#0B0F14;
+clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.badge.tron::after{content:"";width:0;height:0;border-left:3.2px solid transparent;
+border-right:3.2px solid transparent;border-bottom:5.6px solid #fff}
+.sym{font-size:15px;letter-spacing:-.3px}
+.pxRow{font-size:11.5px;margin-top:3px}
+.px{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.val{font-size:15px;letter-spacing:-.3px}
+.amt{font-size:11.5px;margin-top:3px}
+.rt{max-width:52%}
+.viewMore{font-size:13.5px;height:50px;margin:14px 18px 8px;border-radius:999px}
+.ni{font-size:9.5px}
+.ni svg{width:19px;height:19px}
+.ni.on svg{width:16px;height:16px}
 </style>
 </head>
 <body>
 
-<div class="hd">
+<div class="hd" id="hdr">
   <div class="av" id="av">S<b></b></div>
   <button class="pillBtn" id="mkPill">Market
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"/></svg>
@@ -304,7 +317,7 @@ body{padding-top:34px}
     <h3>Crypto
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </h3>
-    <div>Total value<b id="cryptoTotal">$0</b></div>
+    <div>Total value <b id="cryptoTotal">$0</b></div>
   </div>
   <div id="list"></div>
   <button class="viewMore" id="viewMore">View more</button>
@@ -557,7 +570,13 @@ var full = function(n){
   return new Intl.NumberFormat('en-US',{maximumFractionDigits:d,useGrouping:true}).format(n);
 };
 var px = function(n){
-  var d = n >= 1 ? 4 : n >= 0.001 ? 6 : n >= 0.0000001 ? 12 : 18;
+  if (!isFinite(n) || n === 0) return '0';
+  if (n < 0.0001) {
+    var e = -Math.floor(Math.log10(n)) - 1;
+    var m = Math.round(n * Math.pow(10, e + 1) * 10000) / 10000;
+    return '0.0{' + e + '}' + String(m).replace('.', '');
+  }
+  var d = n >= 1 ? 4 : 6;
   return new Intl.NumberFormat('en-US',{maximumFractionDigits:d,useGrouping:true}).format(n);
 };
 var short = function(a){ return a.slice(0,6)+'...'+a.slice(-4); };
@@ -673,7 +692,7 @@ function render(){
   $('mode').textContent = S.mode === 'live' ? 'LIVE' : 'DISPLAY';
   $('mode').className = 'mode' + (S.mode === 'live' ? ' live' : '');
   $('av').firstChild.nodeValue = S.addr ? S.addr.slice(2,3).toUpperCase() : 'S';
-  $('cryptoTotal').textContent = usd(tot);
+  $('cryptoTotal').textContent = '$' + nf(Math.round(tot), 0);
 
   var l = $('list');
   l.innerHTML = '';
