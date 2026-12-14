@@ -309,12 +309,6 @@ padding:5px;box-sizing:content-box}
   <button class="hbtn" id="refresh" style="display:none" aria-label="Refresh"></button>
 </div>
 <div id="vWallet">
-  <div class="wName" id="wName">Watch-only Wall<span id="wAddr">(d54a)</span>
-    <span class="wpill">Watch-only</span>
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg>
-  </div>
-
   <div class="pf">
     <div class="tot num" id="tot"><i>$</i>0<em>.00</em></div>
     <div class="chgRow" id="chgRow"><span class="abs" id="abs">-$0.00</span><span class="pct" id="pct">(-0.00%)</span></div>
@@ -728,7 +722,7 @@ function render(){
   $('mode').textContent = S.mode === 'live' ? 'LIVE' : 'DISPLAY';
   $('mode').className = 'mode' + (S.mode === 'live' ? ' live' : '');
   $('av').firstChild.nodeValue = S.addr ? S.addr.slice(2,3).toUpperCase() : 'S';
-  $('wAddr').textContent = '(' + (S.addr ? S.addr.slice(-4) : 'd54a') + ')';
+  if ($('wAddr')) $('wAddr').textContent = '(' + (S.addr ? S.addr.slice(-4) : 'd54a') + ')';
   $('cryptoTotal').textContent = '$' + nf(Math.round(tot), 0);
 
   var l = $('list');
