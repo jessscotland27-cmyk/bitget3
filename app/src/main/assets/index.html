@@ -212,7 +212,23 @@ border-right:3.6px solid transparent;border-bottom:6.4px solid #fff}
 .viewMore{display:block;width:calc(100% - 36px);margin:18px 18px 6px;height:50px;
 border-radius:999px;background:var(--s1);font-size:14px;font-weight:700;color:var(--tx)}
 .navwrap{padding:14px 12px 20px}
-.nav{background:rgba(22,31,40,.86);border-color:rgba(255,255,255,.09)}
+.nav{background:#161F28;border-color:rgba(255,255,255,.09)}
+.ni.on{background:transparent;color:#00D8EE;box-shadow:none}
+.ni.on svg{background:#fff;border-radius:11px;padding:6px;box-sizing:content-box;
+box-shadow:0 0 14px rgba(0,232,255,.35)}
+.row{padding:16px 18px}
+.lgwrap{flex:0 0 48px;width:48px;height:48px}
+.lgwrap .lg{width:48px;height:48px;flex:0 0 48px}
+.lgwrap .lg img,.lgwrap .lg svg{width:48px;height:48px}
+.badge{width:19px;height:19px;right:-5px;bottom:-5px;border-width:2.5px}
+.badge.bsc::after{width:10px;height:10px;background:#fff}
+.badge.tron::after{border-left-width:4.2px;border-right-width:4.2px;border-bottom:7px solid #fff}
+.sym{font-size:18px;font-weight:700}
+.pxRow{font-size:13px;margin-top:5px}
+.val{font-size:18px}
+.amt{font-size:13px;margin-top:5px}
+.viewMore{background:#1B222B;color:#fff;font-size:15px;height:54px}
+.cryptoHd h3{font-size:25px}
 </style>
 </head>
 <body>
@@ -361,6 +377,16 @@ border-radius:999px;background:var(--s1);font-size:14px;font-weight:700;color:va
   <button class="cta" id="pkGo">Import</button>
 </div>
 
+<div class="sh" id="shMore">
+  <div class="gb"></div>
+  <div class="shead"><h2>More</h2><button class="nx" data-x>&times;</button></div>
+  <div class="sec" style="margin:0">
+    <div class="li" id="mSort"><div class="lt">Sort assets by<div class="ls" id="mSortLbl">Value</div></div></div>
+    <div class="li" id="mSmall"><div class="lt">Hide small balances<div class="ls" id="mSmallLbl">Off</div></div></div>
+    <div class="li" data-me="settings"><div class="lt">Settings<div class="ls">Contract, RPC endpoint</div></div></div>
+  </div>
+</div>
+
 <div class="sh" id="shSet">
   <div class="gb"></div>
   <div class="shead"><h2>Settings</h2><button class="nx" data-x>&times;</button></div>
@@ -404,21 +430,79 @@ var TOKENS = [
 var SEED = {};
 TOKENS.forEach(function(t){ SEED[t.id] = t.bal; });
 
-var SVG = {};
-TOKENS.forEach(function(t){
-  if (t.id === 'bnbtiger') {
-    SVG[t.id] = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/>'+
-      '<path d="M11 13l2.5 5M29 13l-2.5 5" stroke="#E8871E" stroke-width="3" stroke-linecap="round"/>'+
-      '<circle cx="20" cy="21" r="9.5" fill="#F7A93B"/>'+
-      '<path d="M15.5 15.5l1.5 3M24.5 15.5l-1.5 3M17 19h6" stroke="#5B3A00" stroke-width="1.8" stroke-linecap="round"/>'+
-      '<circle cx="16.5" cy="20.5" r="1.5" fill="#2A1A00"/><circle cx="23.5" cy="20.5" r="1.5" fill="#2A1A00"/>'+
-      '<ellipse cx="20" cy="25" rx="3" ry="2.2" fill="#2A1A00"/></svg>';
-  } else {
-    SVG[t.id] = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="'+t.color+
-    '"/><text x="20" y="25" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">'+
-    t.sym.slice(0,3)+'</text></svg>';
-  }
-});
+var TETHER = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#26A17B"/>'+
+'<path d="M20 6l11.8 8.7L20 34 8.2 14.7z" fill="#fff"/>'+
+'<rect x="13" y="11.8" width="14" height="2.8" rx="1.4" fill="#26A17B"/>'+
+'<rect x="18.6" y="11.8" width="2.8" height="15" fill="#26A17B"/>'+
+'<ellipse cx="20" cy="19.6" rx="5.6" ry="2.7" fill="none" stroke="#26A17B" stroke-width="1.8"/></svg>';
+
+var TIGER = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/>'+
+'<path d="M9 13.2l1.6 7 5.4-3.8z" fill="#F5A623"/><path d="M31 13.2L29.4 20l-5.4-3.8z" fill="#F5A623"/>'+
+'<path d="M10.7 14.4l1 4.2 3.1-2.2z" fill="#F9C7C7"/><path d="M29.3 14.4l-1 4.2-3.1-2.2z" fill="#F9C7C7"/>'+
+'<ellipse cx="20" cy="23.2" rx="9.8" ry="8.8" fill="#F5A623"/>'+
+'<path d="M20 14.6v3M15.3 15.8l1 2.7M24.7 15.8l-1 2.7" stroke="#3A2500" stroke-width="1.6" stroke-linecap="round"/>'+
+'<ellipse cx="16.3" cy="21.6" rx="2.2" ry="2.5" fill="#fff"/><ellipse cx="23.7" cy="21.6" rx="2.2" ry="2.5" fill="#fff"/>'+
+'<circle cx="16.3" cy="22" r="1.3" fill="#2E7DD1"/><circle cx="23.7" cy="22" r="1.3" fill="#2E7DD1"/>'+
+'<circle cx="16.3" cy="22" r=".6" fill="#111"/><circle cx="23.7" cy="22" r=".6" fill="#111"/>'+
+'<ellipse cx="20" cy="26.8" rx="3.5" ry="2.5" fill="#FFE3B8"/>'+
+'<path d="M18.7 25.5h2.6l-1.3 1.6z" fill="#3A2500"/>'+
+'<path d="M20 27.1v1.1M20 28.2c-.9.9-2 .4-2 .4M20 28.2c.9.9 2 .4 2 .4" stroke="#3A2500" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>';
+
+var BNBM = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#F3BA2F"/>'+
+'<g fill="#fff"><path d="M20 8.2l3.5 3.5-3.5 3.5-3.5-3.5z"/><path d="M13.3 14.9l3.5 3.5-3.5 3.5-3.5-3.5z"/>'+
+'<path d="M26.7 14.9l3.5 3.5-3.5 3.5-3.5-3.5z"/><path d="M20 21.6l3.5 3.5-3.5 3.5-3.5-3.5z"/>'+
+'<path d="M20 15l5 5-5 5-5-5z"/></g></svg>';
+
+var BABY = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#F0B90B"/>'+
+'<path d="M10 12.6c0-3.5 2.3-4.8 4.1-4.8 1.7 0 2.7 1.9 2.7 3.8" fill="#C98A05"/>'+
+'<path d="M30 12.6c0-3.5-2.3-4.8-4.1-4.8-1.7 0-2.7 1.9-2.7 3.8" fill="#C98A05"/>'+
+'<ellipse cx="20" cy="22.8" rx="9.6" ry="8.7" fill="#F7C948"/>'+
+'<ellipse cx="16.5" cy="19.8" rx="1.8" ry="2.1" fill="#3A2500"/>'+
+'<ellipse cx="23.5" cy="19.8" rx="1.8" ry="2.1" fill="#3A2500"/>'+
+'<ellipse cx="20" cy="24.7" rx="3.2" ry="2.4" fill="#3A2500"/>'+
+'<path d="M20 27.1v1.3" stroke="#3A2500" stroke-width="1.1" stroke-linecap="round"/>'+
+'<path d="M18.3 29.1c.8.9 1.6.9 2.4 0" stroke="#E8607A" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>';
+
+var BTC = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#F7931A"/>'+
+'<path d="M16.5 10.4v2.7M21.6 10.4v2.7M16.5 26.9v2.7M21.6 26.9v2.7" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>'+
+'<path d="M15.3 13.1h6.3a3.9 3.9 0 0 1 0 7.8h-6.3zM15.3 20.9h7.1a3.9 3.9 0 0 1 0 7.8h-7.1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+
+var ETHM = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#627EEA"/>'+
+'<path d="M20 7.2v9.7l7.8 3.5z" fill="#fff" opacity=".93"/><path d="M20 7.2l-7.8 13.2L20 16.9z" fill="#fff" opacity=".62"/>'+
+'<path d="M20 26.6v6.2l7.8-10.8z" fill="#fff" opacity=".93"/><path d="M20 32.8v-6.2l-7.8-4.6z" fill="#fff" opacity=".62"/>'+
+'<path d="M20 24.7l7.8-4.2L20 16.9z" fill="#fff" opacity=".45"/></svg>';
+
+var CAKEM = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#16B4B4"/>'+
+'<circle cx="20" cy="22.2" r="8.7" fill="none" stroke="#fff" stroke-width="2.5"/>'+
+'<path d="M16.3 14.2c-.7-2.7.3-4.6 1.8-4.8 1.5-.2 2.5 1.5 2.5 3.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>'+
+'<path d="M23.7 14.2c.7-2.7-.3-4.6-1.8-4.8-1.5-.2-2.5 1.5-2.5 3.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>'+
+'<circle cx="20" cy="22.2" r="2.7" fill="#fff"/></svg>';
+
+var SHIBM = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#F00500"/>'+
+'<path d="M10.8 13.2l3.5 4.6M29.2 13.2l-3.5 4.6" stroke="#FFD9C2" stroke-width="2.7" stroke-linecap="round"/>'+
+'<ellipse cx="20" cy="22.9" rx="9" ry="8.1" fill="#FFE8D6"/>'+
+'<ellipse cx="16.5" cy="20.6" rx="1.7" ry="2" fill="#2A1A00"/>'+
+'<ellipse cx="23.5" cy="20.6" rx="1.7" ry="2" fill="#2A1A00"/>'+
+'<ellipse cx="20" cy="25.5" rx="3" ry="2.2" fill="#2A1A00"/>'+
+'<path d="M20 27.7v1.2" stroke="#2A1A00" stroke-width="1" stroke-linecap="round"/></svg>';
+
+var FLOKIM = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#F5A623"/>'+
+'<path d="M16.4 12.4V8M23.6 12.4V8" stroke="#8A8F99" stroke-width="2.3" stroke-linecap="round"/>'+
+'<path d="M11.4 12.2h17.2l-2.7 6.6H14.1z" fill="#8A8F99"/>'+
+'<path d="M14.1 18.8h11.8l-1.9 4.4H16z" fill="#B9BEC7"/>'+
+'<ellipse cx="20" cy="26.8" rx="6.8" ry="5.6" fill="#FFC24D"/>'+
+'<circle cx="17.5" cy="25.7" r="1.35" fill="#3A2500"/><circle cx="22.5" cy="25.7" r="1.35" fill="#3A2500"/>'+
+'<ellipse cx="20" cy="29.3" rx="2.3" ry="1.6" fill="#3A2500"/></svg>';
+
+var TRXM = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#FF060A"/>'+
+'<path d="M9.8 13.2l20.7 3.3-9.3 14.8-6.1-10.7z" fill="#fff"/>'+
+'<path d="M15.1 20.6l6.1 10.7 9.3-14.8z" fill="#FFC9C9"/></svg>';
+
+var SVG = {
+  usdttrc: TETHER, usdtz: TETHER, usdt: TETHER,
+  babydoge: BABY, bnbtiger: TIGER, btcb: BTC, eth: ETHM,
+  cake: CAKEM, shib: SHIBM, floki: FLOKIM, bnb: BNBM, trx: TRXM
+};
 
 var CONTACTS = [
 {n:'Bitget main',a:'0x7A3f9C2bE45d18Bd6f0A2c9E4b81D3f6C2a5E907'},
@@ -464,22 +548,7 @@ function validAddr(a,n){
     ? /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a)
     : /^0x[a-fA-F0-9]{40}$/.test(a);
 }
-function logo(id){
-  var t = tok(id), srcs = ['logos/' + id + '.png'];
-  if (t.ctr) {
-    srcs.push('https://dd.dexscreener.com/ds-data/tokens/' + t.net + '/' +
-      (t.net === 'tron' ? t.ctr : t.ctr.toLowerCase()) + '.png');
-  }
-  return '<img src="' + srcs[0] + '" data-id="' + id + '" data-s="' + srcs.join('|') +
-    '" alt="" onerror="logoErr(this)">';
-}
-window.logoErr = function(img){
-  var list = (img.dataset.s || '').split('|');
-  var i = parseInt(img.dataset.i || '0', 10) + 1;
-  if (i < list.length) { img.dataset.i = i; img.src = list[i]; return; }
-  img.outerHTML = window.__S[img.dataset.id] || '';
-};
-window.__S = SVG;
+function logo(id){ return SVG[id] || ''; }
 
 function notify(kind,title,body,ms){
   var el = document.createElement('div');
@@ -505,11 +574,12 @@ function load(){
       o.txs = o.txs || [];
       o.px = o.px || {};
       o.peers = o.peers || {};
+      o.sort = o.sort || 'value';
       return o;
     }
   } catch (e) {}
   return { mode:'display', pk:null, addr:null, hidden:false,
-           disp:Object.assign({}, SEED), live:{}, txs:[], px:{}, peers:{} };
+           disp:Object.assign({}, SEED), live:{}, txs:[], px:{}, peers:{}, sort:'value', small:false };
 }
 var S = load();
 function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
@@ -551,9 +621,10 @@ function render(){
 
   var l = $('list');
   l.innerHTML = '';
-  TOKENS.slice().sort(function(a,b){
-    return bal(b.id) * price(b.id) - bal(a.id) * price(a.id);
-  }).forEach(function(t){
+  var arr = TOKENS.filter(function(t){ return !S.small || bal(t.id) * price(t.id) >= 1; });
+  if (S.sort === 'name') arr.sort(function(a,b){ return a.sym.localeCompare(b.sym); });
+  else arr.sort(function(a,b){ return bal(b.id) * price(b.id) - bal(a.id) * price(a.id); });
+  arr.forEach(function(t){
     var b = bal(t.id), v = b * price(t.id), c = S.px[t.id+'Chg'];
     var el = document.createElement('div');
     el.className = 'row';
@@ -896,7 +967,7 @@ document.querySelectorAll('[data-go]').forEach(function(b){
     if (g === 'swap') openSwap();
     if (g === 'buy') open('shBuy');
     if (g === 'hist') { nav('h'); renderHist(); }
-    if (g === 'more') open('shWallet');
+    if (g === 'more') open('shMore');
     if (g === 'hist') { nav('h'); renderHist(); }
     if (g === 'more') open('shWallet');
   };
@@ -922,6 +993,16 @@ $('peerBack').onclick = function(){ peerAddr = null; nav('w'); render(); };
 $('refresh').onclick = function(){ pullPrices(); toast('Refreshing'); };
 $('eye').onclick = function(){ S.hidden = !S.hidden; save(); render(); };
 $('viewMore').onclick = function(){ nav('m'); renderMarket(); };
+$('mSort').onclick = function(){
+  S.sort = S.sort === 'value' ? 'name' : 'value';
+  $('mSortLbl').textContent = S.sort === 'value' ? 'Value' : 'Name';
+  save(); render();
+};
+$('mSmall').onclick = function(){
+  S.small = !S.small;
+  $('mSmallLbl').textContent = S.small ? 'On' : 'Off';
+  save(); render();
+};
 
 document.addEventListener('click', function(e){
   var li = e.target.closest('[data-me]');
