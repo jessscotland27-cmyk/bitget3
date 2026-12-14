@@ -242,25 +242,56 @@ border-right:4.4px solid transparent;border-bottom:7.4px solid #fff}
 margin:22px 18px 10px;width:calc(100% - 36px)}
 .cryptoHd h3{font-size:25px}
 /* SCALE-TUNE */
-body{padding-top:44px;padding-bottom:118px}
-.hd#hdr{display:none}
-.pf{padding:6px 18px 0}
-.lbl{font-size:11.5px}
-.tot{font-size:clamp(26px,7.8vw,35px);font-weight:750;letter-spacing:-2.1px}
-.chgRow{font-size:12.5px;margin-top:6px;gap:6px}
-.acts{margin:22px 4px 0;gap:8px}
-.a{font-size:11.5px;gap:8px;color:#DDE4EB}
-.ac{width:56px;height:56px;font-size:21px}
-.cryptoHd{padding:26px 18px 8px}
-.cryptoHd h3{font-size:21px;letter-spacing:-.7px;gap:4px}
-.cryptoHd h3 svg{width:13px;height:13px}
+body{padding-top:34px;padding-bottom:120px}
+.hd{display:flex;align-items:center;gap:9px;padding:10px 14px 6px}
+.av{width:38px;height:38px;flex:0 0 38px;font-size:15px}
+.searchPill{flex:1;height:44px;border-radius:999px;background:#191C21;display:flex;
+align-items:center;gap:9px;padding:0 15px;color:#7C848F;font-size:15px;font-weight:400}
+.hbtn.sq{border-radius:999px;background:#191C21;width:44px;height:44px;flex:0 0 44px;color:#E6EBF1}
+.wName{display:flex;align-items:center;gap:6px;padding:8px 18px 2px;
+font-size:15px;font-weight:600;color:#E7ECF2}
+.wName span{color:#8B96A5;font-weight:500}
+.wName svg{color:#6B7480}
+.pf{padding:0 18px}
+.lbl{display:none}
+.tot{font-size:clamp(30px,9vw,40px);font-weight:750;letter-spacing:-2.2px;margin:2px 0 0}
+.chgRow{font-size:12.5px;margin-top:5px;gap:6px}
+.acts{grid-template-columns:repeat(4,1fr);gap:4px;margin:22px 6px 0}
+.a{font-size:12.5px;gap:9px;font-weight:400;color:#F0F3F7}
+.ac{width:66px;height:66px;background:#1B1E23;font-size:24px;border:0}
+.a:active .ac{background:#262A30}
+.promo{margin:22px 14px 0}
+.promoIn{background:#15181D;border-radius:20px;padding:18px;display:flex;
+align-items:center;justify-content:space-between;gap:10px}
+.promoT{font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.3px}
+.promoArt{flex:0 0 96px}
+.promoArt svg{width:96px;height:80px}
+.dots{display:flex;gap:5px;justify-content:center;padding:11px 0 4px}
+.dots i{width:5px;height:5px;border-radius:3px;background:#2C323A}
+.dots i.on{width:16px;background:#C9D1DA}
+.hnHd{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 10px}
+.hnHd h3{margin:0;font-size:15px;font-weight:600;color:#8B96A5}
+.hnHd button{font-size:14px;color:#8B96A5;display:flex;align-items:center;gap:4px}
+.hnTitle{padding:0 18px;font-size:19px;font-weight:750;line-height:1.36;letter-spacing:-.5px}
+.hnChips{display:flex;gap:8px;padding:14px 18px 0;overflow-x:auto}
+.hnChips::-webkit-scrollbar{display:none}
+.hnChip{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#15181D;
+border-radius:999px;padding:7px 13px 7px 7px;font-size:14px;font-weight:700}
+.hnChip .lg{width:22px;height:22px;flex:0 0 22px;background:transparent;overflow:hidden}
+.hnChip .lg img,.hnChip .lg svg{width:22px;height:22px;border-radius:50%}
+.hnChip span{font-weight:600;color:#8B96A5;font-size:13px}
+.hnChip span.dn{color:var(--dn)}
+.hnChip span.up{color:var(--acc)}
+.hnMeta{padding:11px 18px 0;font-size:12.5px;color:#6B7480}
+.cryptoHd{padding:30px 18px 8px}
+.cryptoHd h3{font-size:23px;letter-spacing:-.8px;gap:5px}
+.cryptoHd h3 svg{width:14px;height:14px}
 .cryptoHd div{font-size:11.5px;margin-top:2px;color:#6B7480}
 .cryptoHd b{color:#9AA3AF;font-weight:500}
 .row{padding:12px 18px;gap:12px}
-.lgwrap{flex:0 0 40px;width:40px;height:40px}
-.lgwrap .lg{width:40px;height:40px;flex:0 0 40px;border:1px solid rgba(255,255,255,.12);
-box-sizing:border-box}
-.lgwrap .lg img,.lgwrap .lg svg{width:38px;height:38px;object-fit:cover;border-radius:50%}
+.lgwrap{flex:0 0 44px;width:44px;height:44px}
+.lgwrap .lg{width:44px;height:44px;flex:0 0 44px;border:1px solid rgba(255,255,255,.12);box-sizing:border-box}
+.lgwrap .lg img,.lgwrap .lg svg{width:42px;height:42px;object-fit:cover;border-radius:50%}
 .badge{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;
 border:2px solid #070B0F;display:grid;place-items:center;overflow:hidden;font-size:0}
 .badge.bsc{background:#F0B90B}
@@ -276,46 +307,78 @@ border-right:3.2px solid transparent;border-bottom:5.6px solid #fff}
 .amt{font-size:11.5px;margin-top:3px}
 .rt{max-width:52%}
 .viewMore{font-size:13.5px;height:50px;margin:14px 18px 8px;border-radius:999px}
-.ni{font-size:9.5px}
-.ni svg{width:19px;height:19px}
-.ni.on svg{width:16px;height:16px}
+.navwrap{padding:12px 14px 18px}
+.nav{background:#161A20;border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:5px}
+.ni{font-size:11px;gap:3px;color:#6B7480}
+.ni svg{width:21px;height:21px}
+.ni.on{color:#fff;background:transparent;box-shadow:none}
+.ni.on svg{width:21px;height:21px;color:#fff}
+.ni.on span,.ni.on{font-weight:700}
 </style>
 </head>
 <body>
 
 <div class="hd" id="hdr">
   <div class="av" id="av">S<b></b></div>
-  <button class="pillBtn" id="mkPill">Market
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"/></svg>
+  <button class="searchPill" id="searchPill">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <span>Search the app</span>
   </button>
-  <button class="hbtn" id="refresh" aria-label="Refresh">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+  <button class="hbtn sq" id="scan" aria-label="Scan">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg>
   </button>
-  <button class="hbtn" id="scan" aria-label="Scan">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M3 12h18"/></svg>
-  </button>
-  <span class="mode" id="mode">DISPLAY</span>
+  <span class="mode" id="mode" style="display:none">DISPLAY</span>
+  <button class="hbtn" id="refresh" style="display:none" aria-label="Refresh"></button>
 </div>
-
 <div id="vWallet">
+  <div class="wName" id="wName">Main wallet <span id="wAddr">(2c1e)</span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg>
+  </div>
+
   <div class="pf">
-    <div class="lbl">Total balance <button class="eye" id="eye">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg>
-    </button></div>
     <div class="tot num" id="tot"><i>$</i>0<em>.00</em></div>
     <div class="chgRow" id="chgRow"><span class="abs" id="abs">+$0.00</span><span class="pct" id="pct">(0.00%)</span></div>
   </div>
 
   <div class="acts">
-    <button class="a" data-go="recv"><span class="ac">&#8595;</span>Add funds</button>
-    <button class="a" data-go="send"><span class="ac">&#8593;</span>Send</button>
-    <button class="a" data-go="hist"><span class="ac">&#9719;</span>History</button>
-    <button class="a" data-go="more"><span class="ac">&#8943;</span>More</button>
+    <button class="a" data-go="recv"><span class="ac"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></span>Add funds</button>
+    <button class="a" data-go="send"><span class="ac"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 20V4M6 10l6-6 6 6"/></svg></span>Send</button>
+    <button class="a" data-go="scan"><span class="ac"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></span>Scan</button>
+    <button class="a" data-go="card"><span class="ac"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="12" rx="2.4"/><path d="M3 10.5h18"/></svg></span>Card</button>
+    <button class="a" data-go="earn"><span class="ac"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 12v3"/></svg></span>Earn</button>
+    <button class="a" data-go="perps"><span class="ac"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="16" r="2.6"/><path d="M10.4 9.6l3.2 4.8"/></svg></span>Perps</button>
+    <button class="a" data-go="dapps"><span class="ac"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M12 8.6l1.6 3.2 3.4.4-2.5 2.3.7 3.4-3.2-1.8-3.2 1.8.7-3.4L7 12.2l3.4-.4z"/></svg></span>DApps</button>
+    <button class="a" data-go="more"><span class="ac"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span>More</button>
   </div>
+
+  <div class="promo">
+    <div class="promoIn">
+      <div class="promoT">Open a real USD/EUR<br>account now</div>
+      <div class="promoArt">
+        <svg viewBox="0 0 110 92" fill="none">
+          <path d="M66 10c17 0 28 13 28 26 0 15-14 27-28 34-14-7-28-19-28-34 0-13 11-26 28-26z" fill="#1FA9B8"/>
+          <path d="M66 10c17 0 28 13 28 26 0 15-14 27-28 34z" fill="#2FC2D2"/>
+          <circle cx="30" cy="58" r="11" fill="#fff"/>
+          <path d="M24 53h12M24 58h12M24 63h12" stroke="#D7362E" stroke-width="2.4"/>
+          <circle cx="90" cy="70" r="11" fill="#2B4EA2"/>
+          <circle cx="90" cy="70" r="5.5" fill="#F0C33C"/>
+        </svg>
+      </div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i></div>
+  </div>
+
+  <div class="hnHd"><h3>Happening now</h3>
+    <button id="hnAll">All <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+  <div class="hnTitle">Senators reportedly seek to revoke some Nvidia export licenses</div>
+  <div class="hnChips" id="hnChips"></div>
+  <div class="hnMeta">21m ago &middot; Stocks</div>
 
   <div class="cryptoHd">
     <h3>Crypto
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </h3>
     <div>Total value <b id="cryptoTotal">$0</b></div>
   </div>
@@ -425,6 +488,13 @@ border-right:3.2px solid transparent;border-bottom:5.6px solid #fff}
   </div>
   <div class="fld" style="margin-top:12px"><label>PRIVATE KEY / RECOVERY PHRASE</label><textarea id="pkInput" rows="2" placeholder="0x... or 12 words" spellcheck="false"></textarea></div>
   <button class="cta" id="pkGo">Import</button>
+</div>
+
+<div class="sh" id="shSearch">
+  <div class="gb"></div>
+  <div class="shead"><h2>Search</h2><button class="nx" data-x>&times;</button></div>
+  <div class="fld"><input id="q" placeholder="Search tokens" autocomplete="off" spellcheck="false"></div>
+  <div id="qList"></div>
 </div>
 
 <div class="sh" id="shMore">
@@ -670,6 +740,20 @@ function amtFmt(n){
   if (n >= 1e12) return nf(n/1e12) + 'T';
   return full(n);
 }
+function hnChips(){
+  var el = $('hnChips'); el.innerHTML = '';
+  ['btcb','eth'].forEach(function(id){
+    var t = tok(id), c = S.px[id+'Chg'];
+    var b = document.createElement('button');
+    b.className = 'hnChip';
+    b.innerHTML = '<div class="lg">' + logo(id) + '</div><b>' + t.sym + '</b>' +
+      '<span class="num">$' + px(price(id)) + '</span>' +
+      '<span class="num ' + ((c || 0) < 0 ? 'dn' : 'up') + '">' +
+      ((c || 0) >= 0 ? '+' : '') + nf(c || 0) + '%</span>';
+    b.onclick = function(){ openTok(id); };
+    el.appendChild(b);
+  });
+}
 function render(){
   var tot = totalUsd();
   var hl = headline(tot);
@@ -692,6 +776,7 @@ function render(){
   $('mode').textContent = S.mode === 'live' ? 'LIVE' : 'DISPLAY';
   $('mode').className = 'mode' + (S.mode === 'live' ? ' live' : '');
   $('av').firstChild.nodeValue = S.addr ? S.addr.slice(2,3).toUpperCase() : 'S';
+  $('wAddr').textContent = '(' + (S.addr ? S.addr.slice(-4) : '2c1e') + ')';
   $('cryptoTotal').textContent = '$' + nf(Math.round(tot), 0);
 
   var l = $('list');
@@ -717,6 +802,7 @@ function render(){
     el.onclick = function(){ openTok(t.id); };
     l.appendChild(el);
   });
+  hnChips();
   renderMarket();
   renderHist();
   renderMe();
@@ -1043,6 +1129,11 @@ document.querySelectorAll('[data-go]').forEach(function(b){
     if (g === 'buy') open('shBuy');
     if (g === 'hist') { nav('h'); renderHist(); }
     if (g === 'more') open('shMore');
+    if (g === 'scan') openRecv();
+    if (g === 'card') notify('info','Card','Virtual card module not included.');
+    if (g === 'earn') notify('info','Earn','Staking module not included.');
+    if (g === 'perps') notify('info','Perps','Perpetuals module not included.');
+    if (g === 'dapps') notify('info','DApps','DApp browser not included.');
     if (g === 'hist') { nav('h'); renderHist(); }
     if (g === 'more') open('shWallet');
   };
@@ -1063,11 +1154,29 @@ document.querySelectorAll('[data-tab]').forEach(function(t){
     else render();
   };
 });
-$('mkPill').onclick = function(){ nav('m'); renderMarket(); };
+$('searchPill').onclick = function(){ $('q').value = ''; qRender(); open('shSearch'); };
+$('q').oninput = qRender;
+function qRender(){
+  var q = $('q').value.trim().toLowerCase();
+  var box = $('qList'); box.innerHTML = '';
+  TOKENS.filter(function(t){
+    return !q || t.sym.toLowerCase().indexOf(q) >= 0 || t.name.toLowerCase().indexOf(q) >= 0;
+  }).forEach(function(t){
+    var el = document.createElement('div');
+    el.className = 'row';
+    el.innerHTML = '<div class="lgwrap"><div class="lg">' + logo(t.id) +
+      '</div><span class="badge ' + t.net + '"></span></div>' +
+      '<div class="mid"><div class="sym">' + t.sym + '</div><div class="nm">' + t.name + '</div></div>' +
+      '<div class="rt"><div class="val num">' + valFmt(bal(t.id) * price(t.id)) + '</div></div>';
+    el.onclick = function(){ closeAll(); setTimeout(function(){ openTok(t.id); }, 160); };
+    box.appendChild(el);
+  });
+}
 $('peerBack').onclick = function(){ peerAddr = null; nav('w'); render(); };
 $('refresh').onclick = function(){ pullPrices(); toast('Refreshing'); };
 $('eye').onclick = function(){ S.hidden = !S.hidden; save(); render(); };
 $('viewMore').onclick = function(){ nav('m'); renderMarket(); };
+$('hnAll').onclick = function(){ nav('m'); renderMarket(); };
 $('mSort').onclick = function(){
   S.sort = S.sort === 'value' ? 'name' : 'value';
   $('mSortLbl').textContent = S.sort === 'value' ? 'Value' : 'Name';
