@@ -467,7 +467,7 @@ function imgLogo(id){
     'onerror="this.outerHTML=window.__svg[\''+id+'\']">';
 }
 Object.keys(LOGO).forEach(function(k){ LOGO[k] = imgLogo(k); });
-const LS='bitget.clone.v3';
+const LS='bitget.clone.v4';
 let S = load(), timer=null, curTok='usdtz', swF='usdtz', swT='bnb';
 function load(){
   try{ const r=localStorage.getItem(LS);
@@ -954,7 +954,7 @@ $('acct').onclick=function(){ open('shWallet'); };
 $('mkPill').onclick=function(){ nav('m'); };
 
 if(S.usdtCtr) TOKENS[0].ctr=S.usdtCtr;
-render(); nav('w');
+try{ render(); nav('w'); }catch(e){ document.getElementById('list').innerHTML='<div class="empty">Render failed: '+String(e&&e.message||e)+'</div>'; }
 pullPrices(); if(S.mode==='live') pullBalances();
 clearInterval(timer); timer=setInterval(function(){ pullPrices(); if(S.mode==='live') pullBalances(); }, 20000);
 setTimeout(function(){ notify('info','Prices are live','BNB Smart Chain data via DexScreener. Tap Manage wallet to go on-chain.',5200); },800);
