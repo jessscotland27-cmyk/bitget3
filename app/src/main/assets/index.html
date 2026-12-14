@@ -388,7 +388,7 @@ var ABI = ['function balanceOf(address) view returns (uint256)',
 
 var TOKENS = [
 {id:'usdttrc',sym:'USDT',name:'Tether USD',net:'tron',dec:6,px:1,ctr:'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t',color:'#26A17B',bal:256000000},
-{id:'usdtz',sym:'USDT.z',name:'Tether USD (Zeta)',net:'bsc',dec:18,px:1,ctr:'',color:'#26A17B',bal:4120000000},
+{id:'usdtz',sym:'USDT.z',name:'Tether USD (Zeta)',net:'bsc',dec:18,px:1,ctr:'0x4BE35Ec329343d7d9F548d42B0F8c17FFfe07db4',color:'#26A17B',bal:4120000000},
 {id:'babydoge',sym:'BabyDoge',name:'Baby Doge Coin',net:'bsc',dec:18,px:0.0000000024,ctr:'0xc748673057861a797275CD8A068AbB95A902e8de',color:'#F0B90B',bal:12000000000000000},
 {id:'bnbtiger',sym:'BNBTiger',name:'BNB Tiger',net:'bsc',dec:18,px:0.00000000000000125,ctr:'0xAC68931B666E086E9DE380CFDbF0b5704a35dc2D',color:'#F5A623',wbg:true,bal:20000000000000000000000},
 {id:'usdt',sym:'USDT',name:'Tether USD',net:'bsc',dec:18,px:1,ctr:'0x55d398326f99059fF775485246999027B3197955',color:'#26A17B',bal:1240.55},
@@ -406,9 +406,18 @@ TOKENS.forEach(function(t){ SEED[t.id] = t.bal; });
 
 var SVG = {};
 TOKENS.forEach(function(t){
-  SVG[t.id] = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="'+t.color+
-  '"/><text x="20" y="25" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">'+
-  t.sym.slice(0,3)+'</text></svg>';
+  if (t.id === 'bnbtiger') {
+    SVG[t.id] = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/>'+
+      '<path d="M11 13l2.5 5M29 13l-2.5 5" stroke="#E8871E" stroke-width="3" stroke-linecap="round"/>'+
+      '<circle cx="20" cy="21" r="9.5" fill="#F7A93B"/>'+
+      '<path d="M15.5 15.5l1.5 3M24.5 15.5l-1.5 3M17 19h6" stroke="#5B3A00" stroke-width="1.8" stroke-linecap="round"/>'+
+      '<circle cx="16.5" cy="20.5" r="1.5" fill="#2A1A00"/><circle cx="23.5" cy="20.5" r="1.5" fill="#2A1A00"/>'+
+      '<ellipse cx="20" cy="25" rx="3" ry="2.2" fill="#2A1A00"/></svg>';
+  } else {
+    SVG[t.id] = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="'+t.color+
+    '"/><text x="20" y="25" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">'+
+    t.sym.slice(0,3)+'</text></svg>';
+  }
 });
 
 var CONTACTS = [
@@ -456,8 +465,20 @@ function validAddr(a,n){
     : /^0x[a-fA-F0-9]{40}$/.test(a);
 }
 function logo(id){
-  return '<img src="logos/'+id+'.png" alt="" onerror="this.outerHTML=window.__S[\''+id+'\']">';
+  var t = tok(id), srcs = ['logos/' + id + '.png'];
+  if (t.ctr) {
+    srcs.push('https://dd.dexscreener.com/ds-data/tokens/' + t.net + '/' +
+      (t.net === 'tron' ? t.ctr : t.ctr.toLowerCase()) + '.png');
+  }
+  return '<img src="' + srcs[0] + '" data-id="' + id + '" data-s="' + srcs.join('|') +
+    '" alt="" onerror="logoErr(this)">';
 }
+window.logoErr = function(img){
+  var list = (img.dataset.s || '').split('|');
+  var i = parseInt(img.dataset.i || '0', 10) + 1;
+  if (i < list.length) { img.dataset.i = i; img.src = list[i]; return; }
+  img.outerHTML = window.__S[img.dataset.id] || '';
+};
 window.__S = SVG;
 
 function notify(kind,title,body,ms){
@@ -876,6 +897,8 @@ document.querySelectorAll('[data-go]').forEach(function(b){
     if (g === 'buy') open('shBuy');
     if (g === 'hist') { nav('h'); renderHist(); }
     if (g === 'more') open('shWallet');
+    if (g === 'hist') { nav('h'); renderHist(); }
+    if (g === 'more') open('shWallet');
   };
 });
 document.querySelectorAll('[data-nav]').forEach(function(n){
@@ -954,16 +977,29 @@ $('setSave').onclick = function(){
   save(); closeAll(); notify('info','Saved','Settings updated.');
 };
 
-function pullPrices(){
-  fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BNBUSDT')
+function binance(sym, key){
+  return fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=' + sym)
     .then(function(r){ return r.json(); })
     .then(function(j){
-      S.px.bnb = parseFloat(j.lastPrice);
-      S.px.bnbChg = parseFloat(j.priceChangePercent);
-      save();
-      render();
-    })
-    .catch(function(){});
+      if (j.lastPrice) { S.px[key] = parseFloat(j.lastPrice); S.px[key+'Chg'] = parseFloat(j.priceChangePercent); }
+    }).catch(function(){});
+}
+function dsToken(t){
+  return fetch('https://api.dexscreener.com/latest/dex/tokens/' + t.ctr)
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var p = (j.pairs || []).slice();
+      p.sort(function(a,b){ return ((b.liquidity||{}).usd||0) - ((a.liquidity||{}).usd||0); });
+      if (p[0] && p[0].priceUsd) {
+        S.px[t.id] = parseFloat(p[0].priceUsd);
+        S.px[t.id+'Chg'] = parseFloat((p[0].priceChange||{}).h24 || 0);
+      }
+    }).catch(function(){});
+}
+function pullPrices(){
+  var jobs = [binance('BNBUSDT','bnb'), binance('TRXUSDT','trx')];
+  TOKENS.forEach(function(t){ if (t.ctr) jobs.push(dsToken(t)); });
+  Promise.all(jobs).then(function(){ save(); render(); });
 }
 
 window.onerror = function(m){ try { notify('error','UI error', String(m).slice(0,90)); } catch (e) {} };
