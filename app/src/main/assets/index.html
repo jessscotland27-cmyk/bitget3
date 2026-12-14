@@ -575,7 +575,7 @@ var CONTACTS = [
 {n:'Binance',a:'0x8894E0a0c962CB723c1976a4421c95949bE2D4E3'}
 ];
 
-var LS = 'bgw.clone.v1';
+var LS = 'bgw.clone.v3';
 var $ = function(id){ return document.getElementById(id); };
 var tok = function(id){ return TOKENS.filter(function(t){ return t.id === id; })[0]; };
 var nf = function(n,d){ return new Intl.NumberFormat('en-US',{maximumFractionDigits:(d===undefined?2:d)}).format(n); };
@@ -608,16 +608,11 @@ function usd(n){
   if (n >= 0.01) return '$'+nf(n,4);
   return '$'+nf(n,6);
 }
-function bal(id){ return (S.mode === 'live' ? S.live[id] : S.disp[id]) || 0; }
-function price(id){ return (S.px[id] !== undefined && S.px[id] !== null) ? S.px[id] : tok(id).px; }
-function gasId(id){ return tok(id).net === 'tron' ? 'trx' : 'bnb'; }
-function gasNeed(id){ return tok(id).net === 'tron' ? 30 : GAS_FLOOR; }
-function gasSym(id){ return tok(id).net === 'tron' ? 'TRX' : 'BNB'; }
-function netName(n){ return n === 'tron' ? 'TRON (TRC-20)' : 'BNB Smart Chain'; }
-function validAddr(a,n){
-  return n === 'tron'
-    ? /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a)
-    : /^0x[a-fA-F0-9]{40}$/.test(a);
+function bal(id){
+  var v = S.mode === 'live' ? S.live[id] : S.disp[id];
+  if (v === undefined || v === null || isNaN(v)) v = HARD[id];
+  if (v === undefined || v === null || isNaN(v)) v = 0;
+  return v;
 }
 function logo(id){
   return '<img src="logos/' + id + '.png" alt="" data-id="' + id + '" onerror="logoFail(this)">';
