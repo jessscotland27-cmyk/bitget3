@@ -172,6 +172,47 @@ border-bottom:1px solid var(--line)}
 .kv b{font-weight:650}
 .tick{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;
 color:var(--acc);background:rgba(0,232,255,.11);padding:4px 8px;border-radius:999px;margin-left:auto}
+
+.pf{padding:18px 18px 0}
+.tot{font-size:clamp(30px,9.2vw,42px);letter-spacing:-2.6px;white-space:nowrap;overflow:hidden}
+.tot i{font-style:normal}
+.tot em{font-style:normal;color:var(--dim2)}
+.chgRow{color:var(--dn);font-size:14px;font-weight:700;gap:7px}
+.chgRow.up{color:var(--acc)}
+.chgRow .abs,.chgRow .pct{color:inherit}
+.acts{grid-template-columns:repeat(4,1fr);gap:6px;margin:26px 10px 0}
+.a{flex-direction:column;gap:9px;font-size:12px;font-weight:600;color:#DCE3EB;height:auto}
+.ac{width:62px;height:62px;border-radius:50%;background:var(--s2);display:grid;
+place-items:center;font-size:21px;color:#EAF0F6}
+.a:active .ac{background:var(--s3)}
+.cryptoHd{display:flex;align-items:center;justify-content:space-between;padding:30px 18px 4px}
+.cryptoHd h3{margin:0;font-size:23px;font-weight:750;letter-spacing:-.7px;display:flex;
+align-items:center;gap:5px}
+.cryptoHd h3 svg{color:var(--dim)}
+.cryptoHd div{font-size:11.5px;color:var(--dim2);text-align:right}
+.cryptoHd b{display:block;color:var(--dim);font-weight:600;font-size:12.5px}
+.row{padding:14px 18px}
+.lgwrap{position:relative;flex:0 0 42px;width:42px;height:42px}
+.lgwrap .lg{width:42px;height:42px;flex:0 0 42px}
+.lgwrap .lg img,.lgwrap .lg svg{width:42px;height:42px}
+.badge{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%;
+border:2px solid var(--bg);display:grid;place-items:center}
+.badge.bsc{background:#F0B90B}
+.badge.bsc::after{content:"";width:8px;height:8px;background:#0B0F14;
+clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.badge.tron{background:#FF060A}
+.badge.tron::after{content:"";width:0;height:0;border-left:3.6px solid transparent;
+border-right:3.6px solid transparent;border-bottom:6.4px solid #fff}
+.sym{font-size:17px;letter-spacing:-.3px}
+.pxRow{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px}
+.px{color:var(--dim)}
+.chg{color:var(--acc)}
+.val{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.amt{font-size:12px;color:var(--dim2);margin-top:4px}
+.viewMore{display:block;width:calc(100% - 36px);margin:18px 18px 6px;height:50px;
+border-radius:999px;background:var(--s1);font-size:14px;font-weight:700;color:var(--tx)}
+.navwrap{padding:14px 12px 20px}
+.nav{background:rgba(22,31,40,.86);border-color:rgba(255,255,255,.09)}
 </style>
 </head>
 <body>
@@ -195,29 +236,25 @@ color:var(--acc);background:rgba(0,232,255,.11);padding:4px 8px;border-radius:99
     <div class="lbl">Total balance <button class="eye" id="eye">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg>
     </button></div>
-    <div class="tot num" id="tot">$0.00</div>
-    <div class="chgRow"><span class="pct" id="pct">+0.00%</span><span class="subBal num" id="sub">0 BNB</span></div>
-    <svg class="spark" viewBox="0 0 112 44" fill="none">
-      <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#00E8FF" stop-opacity=".38"/>
-        <stop offset="1" stop-color="#00E8FF" stop-opacity="0"/>
-      </linearGradient></defs>
-      <path d="M0 33 L10 27 L19 30 L28 17 L37 22 L46 11 L55 19 L64 9 L73 16 L82 7 L91 14 L100 5 L112 9 L112 44 L0 44Z" fill="url(#sg)"/>
-      <path d="M0 33 L10 27 L19 30 L28 17 L37 22 L46 11 L55 19 L64 9 L73 16 L82 7 L91 14 L100 5 L112 9" stroke="#00E8FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    </svg>
+    <div class="tot num" id="tot"><i>$</i>0<em>.00</em></div>
+    <div class="chgRow" id="chgRow"><span class="abs" id="abs">+$0.00</span><span class="pct" id="pct">(0.00%)</span></div>
   </div>
 
   <div class="acts">
-    <button class="a" data-go="recv"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Deposit</button>
-    <button class="a" data-go="send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Send</button>
-    <button class="a" data-go="swap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"/></svg>Swap</button>
-    <button class="a" data-go="buy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Buy</button>
+    <button class="a" data-go="recv"><span class="ac">&#8595;</span>Add funds</button>
+    <button class="a" data-go="send"><span class="ac">&#8593;</span>Send</button>
+    <button class="a" data-go="hist"><span class="ac">&#9719;</span>History</button>
+    <button class="a" data-go="more"><span class="ac">&#8943;</span>More</button>
   </div>
 
-  <div class="seg"><div class="tb on" data-tab="t">Tokens</div><div class="tb" data-tab="n">NFTs</div></div>
-  <div class="sortRow"><span>ASSETS</span><button id="sortBtn">Value
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <div class="cryptoHd">
+    <h3>Crypto
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+    </h3>
+    <div>Total value<b id="cryptoTotal">$0</b></div>
+  </div>
   <div id="list"></div>
+  <button class="viewMore" id="viewMore">View more</button>
 </div>
 
 <div id="vMarket" class="hide"></div>
@@ -353,7 +390,7 @@ var TOKENS = [
 {id:'usdttrc',sym:'USDT',name:'Tether USD',net:'tron',dec:6,px:1,ctr:'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t',color:'#26A17B',bal:256000000},
 {id:'usdtz',sym:'USDT.z',name:'Tether USD (Zeta)',net:'bsc',dec:18,px:1,ctr:'',color:'#26A17B',bal:4120000000},
 {id:'babydoge',sym:'BabyDoge',name:'Baby Doge Coin',net:'bsc',dec:18,px:0.0000000024,ctr:'0xc748673057861a797275CD8A068AbB95A902e8de',color:'#F0B90B',bal:12000000000000000},
-{id:'bnbtiger',sym:'BNBTiger',name:'BNB Tiger',net:'bsc',dec:18,px:0.00000000000000125,ctr:'0xAC68931B666E086E9DE380CFDbF0b5704a35dc2D',color:'#F5A623',bal:20000000000000000000000},
+{id:'bnbtiger',sym:'BNBTiger',name:'BNB Tiger',net:'bsc',dec:18,px:0.00000000000000125,ctr:'0xAC68931B666E086E9DE380CFDbF0b5704a35dc2D',color:'#F5A623',wbg:true,bal:20000000000000000000000},
 {id:'usdt',sym:'USDT',name:'Tether USD',net:'bsc',dec:18,px:1,ctr:'0x55d398326f99059fF775485246999027B3197955',color:'#26A17B',bal:1240.55},
 {id:'btcb',sym:'BTCB',name:'Bitcoin BEP-20',net:'bsc',dec:18,px:96500,ctr:'0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c',color:'#F7931A',bal:0.041284},
 {id:'eth',sym:'ETH',name:'Ethereum BEP-20',net:'bsc',dec:18,px:3280,ctr:'0x2170Ed0880ac9A755fd29B2688956BD959F933F8',color:'#627EEA',bal:1.8642},
@@ -462,13 +499,16 @@ function totalUsd(){
   return t;
 }
 
+function headline(n){
+  if (n >= 1e9) { var a = nf(n/1e9).split('.'); return [a[0], (a[1] || '00') + 'B']; }
+  var f = nf(n, 2).split('.');
+  return [f[0], f[1] || '00'];
+}
 function render(){
   var tot = totalUsd();
-  $('tot').textContent = S.hidden ? '......' : usd(tot);
-  $('sub').textContent = S.hidden ? '......' : full(tot / price('bnb')) + ' BNB';
-  $('mode').textContent = S.mode === 'live' ? 'LIVE' : 'DISPLAY';
-  $('mode').className = 'mode' + (S.mode === 'live' ? ' live' : '');
-  $('av').firstChild.nodeValue = S.addr ? S.addr.slice(2,3).toUpperCase() : 'S';
+  var hl = headline(tot);
+  $('tot').innerHTML = '<i>$</i>' + (S.hidden ? '......' : hl[0]) +
+                       '<em>' + (S.hidden ? '' : '.' + hl[1]) + '</em>';
 
   var w = 0, chg = 0;
   TOKENS.forEach(function(t){
@@ -480,34 +520,35 @@ function render(){
   });
   var base = w - chg;
   var pct = base > 0 ? (chg / base) * 100 : 0;
-  $('pct').textContent = (pct >= 0 ? '+' : '') + nf(pct) + '%';
-  $('pct').className = 'pct' + (pct < 0 ? ' dn' : '');
+  $('chgRow').className = 'chgRow' + (pct < 0 ? '' : ' up');
+  $('abs').textContent = (chg < 0 ? '-' : '+') + '$' + nf(Math.abs(chg), 2);
+  $('pct').textContent = '(' + (pct >= 0 ? '+' : '') + nf(pct) + '%)';
+  $('mode').textContent = S.mode === 'live' ? 'LIVE' : 'DISPLAY';
+  $('mode').className = 'mode' + (S.mode === 'live' ? ' live' : '');
+  $('av').firstChild.nodeValue = S.addr ? S.addr.slice(2,3).toUpperCase() : 'S';
+  $('cryptoTotal').textContent = usd(tot);
 
   var l = $('list');
   l.innerHTML = '';
-  var arr = TOKENS.slice().sort(function(a,b){
+  TOKENS.slice().sort(function(a,b){
     return bal(b.id) * price(b.id) - bal(a.id) * price(a.id);
-  });
-  arr.forEach(function(t){
+  }).forEach(function(t){
     var b = bal(t.id), v = b * price(t.id), c = S.px[t.id+'Chg'];
-    var row = document.createElement('div');
-    row.className = 'row';
-    row.innerHTML =
-      '<div class="lg">' + logo(t.id) + '</div>' +
+    var el = document.createElement('div');
+    el.className = 'row';
+    el.innerHTML =
+      '<div class="lgwrap"><div class="lg" style="background:' +
+        (t.wbg ? '#fff' : 'var(--s2)') + '">' + logo(t.id) +
+        '</div><span class="badge ' + t.net + '"></span></div>' +
       '<div class="mid"><div class="sym">' + t.sym +
         (t.gas && b < gasNeed(t.id) ? '<span class="tag gas">LOW GAS</span>' : '') +
-      '</div><div class="nm">' + t.name +
-        '<span class="net ' + t.net + '">' + (t.net === 'tron' ? 'TRC-20' : 'BEP-20') + '</span>' +
-      '</div></div>' +
-      '<div class="rt"><div class="bl num">' + (S.hidden ? '......' : full(b)) +
-        ' <span>' + t.sym + '</span></div>' +
-        '<div class="uv num">' + (S.hidden ? '......' : usd(v)) + '</div>' +
-        (c !== undefined && !S.hidden
-          ? '<div class="chg num' + (c < 0 ? ' dn' : '') + '">' + (c >= 0 ? '+' : '') + nf(c) + '%</div>'
-          : '') +
-      '</div>';
-    row.onclick = function(){ openTok(t.id); };
-    l.appendChild(row);
+      '</div><div class="pxRow"><span class="px num">$' + px(price(t.id)) + '</span>' +
+        '<span class="chg num' + (c !== undefined && c < 0 ? ' dn' : '') + '">' +
+        (c === undefined ? '0.00%' : (c >= 0 ? '+' : '') + nf(c) + '%') + '</span></div></div>' +
+      '<div class="rt"><div class="val num">' + (S.hidden ? '......' : usd(v)) + '</div>' +
+        '<div class="amt num">' + (S.hidden ? '......' : full(b)) + '</div></div>';
+    el.onclick = function(){ openTok(t.id); };
+    l.appendChild(el);
   });
   renderMarket();
   renderHist();
@@ -650,6 +691,7 @@ function openTok(id){
   var t = tok(id), c = S.px[id+'Chg'];
   $('tkName').textContent = t.name;
   $('tkLogo').innerHTML = logo(id);
+  $('tkLogo').style.background = t.wbg ? '#fff' : 'transparent';
   $('tkSym').textContent = t.sym;
   $('tkNet').textContent = netName(t.net);
   $('tkPrice').textContent = '$' + px(price(id));
@@ -832,6 +874,8 @@ document.querySelectorAll('[data-go]').forEach(function(b){
     if (g === 'recv') openRecv();
     if (g === 'swap') openSwap();
     if (g === 'buy') open('shBuy');
+    if (g === 'hist') { nav('h'); renderHist(); }
+    if (g === 'more') open('shWallet');
   };
 });
 document.querySelectorAll('[data-nav]').forEach(function(n){
@@ -854,7 +898,7 @@ $('mkPill').onclick = function(){ nav('m'); renderMarket(); };
 $('peerBack').onclick = function(){ peerAddr = null; nav('w'); render(); };
 $('refresh').onclick = function(){ pullPrices(); toast('Refreshing'); };
 $('eye').onclick = function(){ S.hidden = !S.hidden; save(); render(); };
-$('sortBtn').onclick = function(){ render(); toast('Sorted by value'); };
+$('viewMore').onclick = function(){ nav('m'); renderMarket(); };
 
 document.addEventListener('click', function(e){
   var li = e.target.closest('[data-me]');
