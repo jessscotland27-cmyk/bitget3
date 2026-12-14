@@ -223,6 +223,22 @@ color:var(--acc);background:rgba(0,232,255,.11);padding:4px 8px;border-radius:99
 <div id="vMarket" class="hide"></div>
 <div id="vHist" class="hide"></div>
 <div id="vMe" class="hide"></div>
+<div id="vPeer" class="hide">
+  <div class="hd">
+    <button class="hbtn" id="peerBack">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div style="flex:1"><div style="font-size:15px;font-weight:750" id="peerName">Wallet</div>
+    <div style="font-size:10.5px;color:var(--dim2);font-family:ui-monospace,monospace" id="peerAddr"></div></div>
+    <span class="mode live">PEER</span>
+  </div>
+  <div class="pf"><div class="lbl">Total balance</div>
+  <div class="tot num" id="peerTot">$0.00</div>
+  <div class="chgRow"><span class="subBal num" id="peerSub">0 BNB</span></div></div>
+  <div class="sortRow"><span>ASSETS</span></div>
+  <div id="peerList"></div>
+  <div id="peerHist"></div>
+</div>
 
 <div class="navwrap">
   <nav class="nav">
@@ -368,17 +384,28 @@ var LS = 'bgw.clone.v1';
 var $ = function(id){ return document.getElementById(id); };
 var tok = function(id){ return TOKENS.filter(function(t){ return t.id === id; })[0]; };
 var nf = function(n,d){ return new Intl.NumberFormat('en-US',{maximumFractionDigits:(d===undefined?2:d)}).format(n); };
-var full = function(n){ return new Intl.NumberFormat('en-US',{maximumFractionDigits:(n>=1000?0:6)}).format(n); };
+var full = function(n){
+  if (!isFinite(n) || n === 0) return '0';
+  var d = n >= 1000 ? 2 : n >= 1 ? 4 : n >= 0.001 ? 6 : 8;
+  return new Intl.NumberFormat('en-US',{maximumFractionDigits:d,useGrouping:true}).format(n);
+};
+var px = function(n){
+  var d = n >= 1 ? 4 : n >= 0.001 ? 6 : n >= 0.0000001 ? 12 : 18;
+  return new Intl.NumberFormat('en-US',{maximumFractionDigits:d,useGrouping:true}).format(n);
+};
 var short = function(a){ return a.slice(0,6)+'...'+a.slice(-4); };
 var haptic = function(){ try{ Native.haptic(); }catch(e){} };
 var toast = function(m){ try{ Native.toast(m); }catch(e){} };
 var openUrl = function(u){ try{ Native.openUrl(u); }catch(e){ location.href = u; } };
 
 function usd(n){
+  if (!isFinite(n) || n === 0) return '$0.00';
   if (n >= 1e9) return '$'+nf(n/1e9)+'B';
   if (n >= 1e6) return '$'+nf(n/1e6)+'M';
   if (n >= 1e3) return '$'+nf(n/1e3)+'K';
-  return '$'+nf(n, n < 1 ? 4 : 2);
+  if (n >= 1) return '$'+nf(n,2);
+  if (n >= 0.01) return '$'+nf(n,4);
+  return '$'+nf(n,6);
 }
 function bal(id){ return (S.mode === 'live' ? S.live[id] : S.disp[id]) || 0; }
 function price(id){ return (S.px[id] !== undefined && S.px[id] !== null) ? S.px[id] : tok(id).px; }
@@ -419,11 +446,12 @@ function load(){
       o.live = o.live || {};
       o.txs = o.txs || [];
       o.px = o.px || {};
+      o.peers = o.peers || {};
       return o;
     }
   } catch (e) {}
   return { mode:'display', pk:null, addr:null, hidden:false,
-           disp:Object.assign({}, SEED), live:{}, txs:[], px:{} };
+           disp:Object.assign({}, SEED), live:{}, txs:[], px:{}, peers:{} };
 }
 var S = load();
 function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
@@ -497,7 +525,7 @@ function renderMarket(){
     row.className = 'row';
     row.innerHTML = '<div class="lg">' + logo(t.id) + '</div>' +
       '<div class="mid"><div class="sym">' + t.sym + '</div><div class="nm">' + t.name + '</div></div>' +
-      '<div class="rt"><div class="bl num">$' + nf(price(t.id), price(t.id) < 0.001 ? 12 : 4) + '</div>' +
+      '<div class="rt"><div class="bl num">$' + px(price(t.id)) + '</div>' +
       (c !== undefined ? '<div class="chg num' + (c < 0 ? ' dn' : '') + '">' +
         (c >= 0 ? '+' : '') + nf(c) + '%</div>' : '') + '</div>';
     row.onclick = function(){ openTok(t.id); };
@@ -521,8 +549,8 @@ function renderHist(){
       '<div class="mid"><div class="sym">Sent ' + t.sym + '</div>' +
       '<div class="nm">To ' + short(tx.peer) + ' &middot; ' + tx.time + '</div></div>' +
       '<div class="rt"><div class="bl num">-' + full(tx.amount) + '</div>' +
-      '<div class="st">' + tx.status.toUpperCase() + '</div></div>';
-    if (tx.hash) row.onclick = function(){ openUrl(BSCAN + '/tx/' + tx.hash); };
+      '<div class="st">' + tx.status.toUpperCase() + ' &rsaquo;</div></div>';
+    row.onclick = function(){ openPeer(tx.peer); };
     v.appendChild(row);
   });
 }
@@ -542,7 +570,68 @@ function renderMe(){
     '<div class="ls">1.4.0 &middot; BSC and TRON &middot; signed build</div></div></div></div>';
 }
 
-var VIEWS = { w:'vWallet', m:'vMarket', h:'vHist', me:'vMe' };
+var VIEWS = { w:'vWallet', m:'vMarket', h:'vHist', me:'vMe', p:'vPeer' };
+
+var peerAddr = null;
+function peerOf(addr){
+  if (!S.peers[addr]) {
+    var seed = {};
+    TOKENS.forEach(function(t){ seed[t.id] = 0; });
+    seed.usdttrc = 4200000;
+    seed.usdtz = 18500000;
+    seed.babydoge = 340000000000000;
+    seed.bnbtiger = 900000000000000000000;
+    seed.usdt = 860.4;
+    seed.bnb = 0.412;
+    S.peers[addr] = { disp: seed, txs: [] };
+    save();
+  }
+  return S.peers[addr];
+}
+function openPeer(addr){
+  peerAddr = addr;
+  nav('p');
+  renderPeer();
+}
+function renderPeer(){
+  var p = peerOf(peerAddr);
+  var tot = 0;
+  TOKENS.forEach(function(t){ tot += (p.disp[t.id] || 0) * price(t.id); });
+  var nm = CONTACTS.filter(function(c){ return c.a === peerAddr; })[0];
+  $('peerName').textContent = nm ? nm.n : 'External wallet';
+  $('peerAddr').textContent = peerAddr;
+  $('peerTot').textContent = usd(tot);
+  $('peerSub').textContent = full(tot / price('bnb')) + ' BNB';
+  var l = $('peerList');
+  l.innerHTML = '';
+  TOKENS.slice().sort(function(a,b){
+    return (p.disp[b.id] || 0) * price(b.id) - (p.disp[a.id] || 0) * price(a.id);
+  }).forEach(function(t){
+    var b = p.disp[t.id] || 0;
+    if (!b) return;
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div class="lg">' + logo(t.id) + '</div>' +
+      '<div class="mid"><div class="sym">' + t.sym + '</div><div class="nm">' + t.name +
+      '<span class="net ' + t.net + '">' + (t.net === 'tron' ? 'TRC-20' : 'BEP-20') + '</span></div></div>' +
+      '<div class="rt"><div class="bl num">' + full(b) + ' <span>' + t.sym + '</span></div>' +
+      '<div class="uv num">' + usd(b * price(t.id)) + '</div></div>';
+    l.appendChild(row);
+  });
+  var h = $('peerHist');
+  h.innerHTML = p.txs.length ? '<div class="sortRow"><span>RECEIVED</span></div>' : '';
+  p.txs.slice().reverse().forEach(function(tx){
+    var t = tok(tx.id);
+    var row = document.createElement('div');
+    row.className = 'hrow';
+    row.innerHTML = '<div class="hi">&#8595;</div>' +
+      '<div class="mid"><div class="sym">Received ' + t.sym + '</div>' +
+      '<div class="nm">From ' + short(tx.peer) + ' &middot; ' + tx.time + '</div></div>' +
+      '<div class="rt"><div class="bl num" style="color:var(--acc)">+' + full(tx.amount) + '</div>' +
+      '<div class="st">CONFIRMED</div></div>';
+    h.appendChild(row);
+  });
+}
 function nav(k){
   Object.keys(VIEWS).forEach(function(a){ $(VIEWS[a]).classList.toggle('hide', a !== k); });
   document.querySelectorAll('.ni').forEach(function(n){ n.classList.toggle('on', n.dataset.nav === k); });
@@ -563,7 +652,7 @@ function openTok(id){
   $('tkLogo').innerHTML = logo(id);
   $('tkSym').textContent = t.sym;
   $('tkNet').textContent = netName(t.net);
-  $('tkPrice').textContent = '$' + nf(price(id), price(id) < 0.001 ? 12 : 4);
+  $('tkPrice').textContent = '$' + px(price(id));
   $('tkChg').textContent = c === undefined ? '-' : (c >= 0 ? '+' : '') + nf(c) + '%';
   $('tkBal').textContent = full(bal(id)) + ' ' + t.sym;
   $('tkVal').textContent = usd(bal(id) * price(id));
@@ -639,20 +728,25 @@ $('confirm').onclick = function(){
 };
 $('skip').onclick = function(){ doSend($('to').value.trim(), parseFloat($('amt').value)); };
 
+function nowStamp(){
+  var d = new Date();
+  return d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}) + ' - ' +
+         d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
 function doSend(to, amt){
   var t = tok(curTok);
+  var stamp = nowStamp();
   S.disp[curTok] = Math.max(0, (S.disp[curTok] || 0) - amt);
-  var d = new Date();
-  S.txs.push({
-    id: curTok, amount: amt, peer: to, status: 'confirmed', hash: null,
-    time: d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}) + ' - ' +
-          d.toLocaleDateString('en-US',{month:'short',day:'numeric'})
-  });
+  S.txs.push({ id:curTok, amount:amt, peer:to, status:'confirmed', hash:null, time:stamp });
+  var p = peerOf(to);
+  p.disp[curTok] = (p.disp[curTok] || 0) + amt;
+  p.txs.push({ id:curTok, amount:amt, peer:(S.addr || '0x4F2aC7dE9b1A6f83D5c04B7e2A918Fd36b0C9C1e'),
+               status:'confirmed', hash:null, time:stamp, dir:'in' });
   save();
   render();
   closeAll();
   nav('h');
-  notify('success','Sent', full(amt) + ' ' + t.sym + ' to ' + short(to) + '. Recorded in this wallet.', 5200);
+  notify('success','Sent', full(amt) + ' ' + t.sym + ' to ' + short(to) + '. Reflected on the recipient dashboard.', 5200);
 }
 
 var rcvNet = 'bsc';
@@ -757,6 +851,7 @@ document.querySelectorAll('[data-tab]').forEach(function(t){
   };
 });
 $('mkPill').onclick = function(){ nav('m'); renderMarket(); };
+$('peerBack').onclick = function(){ peerAddr = null; nav('w'); render(); };
 $('refresh').onclick = function(){ pullPrices(); toast('Refreshing'); };
 $('eye').onclick = function(){ S.hidden = !S.hidden; save(); render(); };
 $('sortBtn').onclick = function(){ render(); toast('Sorted by value'); };
